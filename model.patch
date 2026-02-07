@@ -1,0 +1,408 @@
+diff --git a/model.patch b/model.patch
+index a304954..e69de29 100644
+--- a/model.patch
++++ b/model.patch
+@@ -1,403 +0,0 @@
+-diff --git a/model.patch b/model.patch
+-index dafae78..e69de29 100644
+---- a/model.patch
+-+++ b/model.patch
+-@@ -1,235 +0,0 @@
+--diff --git a/model.patch b/model.patch
+--index 9be95a3..e69de29 100644
+----- a/model.patch
+--+++ b/model.patch
+--@@ -1,87 +0,0 @@
+---diff --git a/test_result.md b/test_result.md
+---index c62c62b..7f2be56 100644
+------ a/test_result.md
+---+++ b/test_result.md
+---@@ -116,6 +116,9 @@ backend:
+---       - working: true
+---         agent: "main"
+---         comment: "Returns 6 tax categories (Tax Basics, Income Tax, Deductions, Tax Credits, Filing, Business Taxes)"
+---+      - working: true
+---+        agent: "testing"
+---+        comment: "✅ TESTED - Returns exactly 6 categories with correct structure (id, name, description, icon, color, question_count). All expected category IDs present."
+--- 
+---   - task: "GET /api/quiz/{category_id} - Get quiz questions for category"
+---     implemented: true
+---@@ -128,6 +131,9 @@ backend:
+---       - working: true
+---         agent: "main"
+---         comment: "Returns randomized quiz questions (5-10) with options, correct answer, and explanations"
+---+      - working: true
+---+        agent: "testing"
+---+        comment: "✅ TESTED - Returns correct number of questions with proper structure (id, category, question, options array, correct_answer index, explanation, difficulty). Randomization working correctly."
+--- 
+---   - task: "POST /api/quiz/generate - Generate quiz with parameters"
+---     implemented: true
+---@@ -140,6 +146,9 @@ backend:
+---       - working: true
+---         agent: "main"
+---         comment: "Generates quiz with optional difficulty filter and count parameter"
+---+      - working: true
+---+        agent: "testing"
+---+        comment: "✅ TESTED - Correctly generates quiz with specified count and category. Difficulty filtering works. Max count limit (10) enforced properly."
+--- 
+---   - task: "GET /api/category/{category_id} - Get single category details"
+---     implemented: true
+---@@ -152,6 +161,33 @@ backend:
+---       - working: true
+---         agent: "main"
+---         comment: "Returns category info with name, description, icon, color"
+---+      - working: true
+---+        agent: "testing"
+---+        comment: "✅ TESTED - Returns complete category details with all required fields. 404 error handling works correctly for invalid categories."
+---+
+---+  - task: "GET /api/ - Root endpoint welcome message"
+---+    implemented: true
+---+    working: true
+---+    file: "/app/backend/server.py"
+---+    stuck_count: 0
+---+    priority: "low"
+---+    needs_retesting: false
+---+    status_history:
+---+      - working: true
+---+        agent: "testing"
+---+        comment: "✅ TESTED - Returns proper welcome message: 'TaxGenius API - Your Taxation Knowledge Companion'"
+---+
+---+  - task: "GET /api/stats - API statistics endpoint"
+---+    implemented: true
+---+    working: true
+---+    file: "/app/backend/server.py"
+---+    stuck_count: 0
+---+    priority: "low"
+---+    needs_retesting: false
+---+    status_history:
+---+      - working: true
+---+        agent: "testing"
+---+        comment: "✅ TESTED - Returns correct statistics: 6 categories, 60 total questions, category names list"
+--- 
+--- frontend:
+---   - task: "Home Screen - Journey path with categories"
+---@@ -222,13 +258,14 @@ metadata:
+--- 
+--- test_plan:
+---   current_focus:
+----    - "GET /api/categories"
+----    - "GET /api/quiz/{category_id}"
+----    - "Quiz flow - answer selection and progress saving"
+---+    - "Frontend UI integration testing"
+---+    - "End-to-end quiz flow testing"
+---   stuck_tasks: []
+----  test_all: true
+---+  test_all: false
+---   test_priority: "high_first"
+--- 
+--- agent_communication:
+---   - agent: "main"
+---     message: "MVP complete - TaxGenius taxation knowledge app with 6 categories, 60 questions, quiz functionality, gamification (points/streaks/levels), and local progress tracking. All screens tested visually with screenshots."
+---+  - agent: "testing"
+---+    message: "✅ BACKEND API TESTING COMPLETE - All 6 core endpoints tested successfully. TaxGenius API is fully functional with correct data structures, proper error handling, and randomized quiz generation. All 6 tax categories present with 60 total questions. Backend ready for production use."
+--diff --git a/test_result.md b/test_result.md
+--index 7f2be56..4e08719 100644
+----- a/test_result.md
+--+++ b/test_result.md
+--@@ -189,6 +189,111 @@ backend:
+--         agent: "testing"
+--         comment: "✅ TESTED - Returns correct statistics: 6 categories, 60 total questions, category names list"
+-- 
+--+  - task: "GET /api/categories - Expanded with 12 categories (6 US + 6 International)"
+--+    implemented: true
+--+    working: true
+--+    file: "/app/backend/server.py"
+--+    stuck_count: 0
+--+    priority: "high"
+--+    needs_retesting: false
+--+    status_history:
+--+      - working: true
+--+        agent: "main"
+--+        comment: "Expanded categories to include international tax topics"
+--+      - working: true
+--+        agent: "testing"
+--+        comment: "✅ TESTED - Returns exactly 12 categories: 6 US + 6 International with correct structure including region field. International categories include global_tax_basics, tax_treaties, transfer_pricing, vat_gst, expat_taxes, crypto_taxes"
+--+
+--+  - task: "GET /api/categories?region=international - Filter categories by region"
+--+    implemented: true
+--+    working: true
+--+    file: "/app/backend/server.py"
+--+    stuck_count: 0
+--+    priority: "high"
+--+    needs_retesting: false
+--+    status_history:
+--+      - working: true
+--+        agent: "main"
+--+        comment: "Added region filtering capability to categories endpoint"
+--+      - working: true
+--+        agent: "testing"
+--+        comment: "✅ TESTED - Returns only 6 international categories when region=international filter is applied"
+--+
+--+  - task: "GET /api/quiz/global_tax_basics?count=3 - International tax quiz"
+--+    implemented: true
+--+    working: true
+--+    file: "/app/backend/server.py"
+--+    stuck_count: 0
+--+    priority: "high"
+--+    needs_retesting: false
+--+    status_history:
+--+      - working: true
+--+        agent: "main"
+--+        comment: "Added international tax questions and quiz generation for global categories"
+--+      - working: true
+--+        agent: "testing"
+--+        comment: "✅ TESTED - Returns 3 international tax questions with correct structure (id, category, question, options, correct_answer, explanation). All questions properly categorized as global_tax_basics"
+--+
+--+  - task: "GET /api/leaderboard - Leaderboard functionality"
+--+    implemented: true
+--+    working: true
+--+    file: "/app/backend/server.py"
+--+    stuck_count: 0
+--+    priority: "high"
+--+    needs_retesting: false
+--+    status_history:
+--+      - working: true
+--+        agent: "main"
+--+        comment: "Added leaderboard system with user rankings and scores"
+--+      - working: true
+--+        agent: "testing"
+--+        comment: "✅ TESTED - Returns leaderboard entries with correct structure (id, username, total_points, level, quizzes_completed, avatar_color, country, created_at). Properly sorted by points descending"
+--+
+--+  - task: "GET /api/audio - List all audio topics"
+--+    implemented: true
+--+    working: true
+--+    file: "/app/backend/server.py"
+--+    stuck_count: 0
+--+    priority: "medium"
+--+    needs_retesting: false
+--+    status_history:
+--+      - working: true
+--+        agent: "main"
+--+        comment: "Added audio content system with 12 topics covering US and International taxation"
+--+      - working: true
+--+        agent: "testing"
+--+        comment: "✅ TESTED - Returns 12 audio topics in correct format with topics array containing id and title fields. Covers all US and International categories"
+--+
+--+  - task: "GET /api/audio/tax_basics - Get specific audio content"
+--+    implemented: true
+--+    working: true
+--+    file: "/app/backend/server.py"
+--+    stuck_count: 0
+--+    priority: "medium"
+--+    needs_retesting: false
+--+    status_history:
+--+      - working: true
+--+        agent: "main"
+--+        comment: "Audio content retrieval for specific topics with detailed educational content"
+--+      - working: true
+--+        agent: "testing"
+--+        comment: "✅ TESTED - Returns audio content with title and substantial content (>100 characters). Content is educational and well-structured"
+--+
+--+  - task: "POST /api/leaderboard/submit - Submit leaderboard scores"
+--+    implemented: true
+--+    working: true
+--+    file: "/app/backend/server.py"
+--+    stuck_count: 0
+--+    priority: "high"
+--+    needs_retesting: false
+--+    status_history:
+--+      - working: true
+--+        agent: "main"
+--+        comment: "Leaderboard submission endpoint for user score tracking"
+--+      - working: true
+--+        agent: "testing"
+--+        comment: "✅ TESTED - Successfully accepts leaderboard submissions with username, total_points, level, quizzes_completed. Returns success confirmation message"
+--+
+-- frontend:
+--   - task: "Home Screen - Journey path with categories"
+--     implemented: true
+--@@ -252,14 +357,14 @@ frontend:
+-- 
+-- metadata:
+--   created_by: "main_agent"
+---  version: "1.0"
+---  test_sequence: 1
+--+  version: "2.0"
+--+  test_sequence: 2
+--   run_ui: false
+-- 
+-- test_plan:
+--   current_focus:
+---    - "Frontend UI integration testing"
+---    - "End-to-end quiz flow testing"
+--+    - "Expanded API testing complete"
+--+    - "International features verified"
+--   stuck_tasks: []
+--   test_all: false
+--   test_priority: "high_first"
+--@@ -269,3 +374,7 @@ agent_communication:
+--     message: "MVP complete - TaxGenius taxation knowledge app with 6 categories, 60 questions, quiz functionality, gamification (points/streaks/levels), and local progress tracking. All screens tested visually with screenshots."
+--   - agent: "testing"
+--     message: "✅ BACKEND API TESTING COMPLETE - All 6 core endpoints tested successfully. TaxGenius API is fully functional with correct data structures, proper error handling, and randomized quiz generation. All 6 tax categories present with 60 total questions. Backend ready for production use."
+--+  - agent: "main"
+--+    message: "Expanded TaxGenius API with international features: Added 6 international tax categories, leaderboard system, and audio content. Total now 12 categories covering US and International taxation topics."
+--+  - agent: "testing"
+--+    message: "✅ EXPANDED API TESTING COMPLETE - All 8 new endpoints tested successfully. TaxGenius expanded API fully functional with: 12 categories (6 US + 6 International), region filtering, international quiz generation, leaderboard system, and audio content system. All endpoints working correctly with proper data structures and error handling."
+-diff --git a/test_result.md b/test_result.md
+-index d1f33f6..565fbf0 100644
+---- a/test_result.md
+-+++ b/test_result.md
+-@@ -105,7 +105,7 @@
+- user_problem_statement: "Build a taxation knowledge app like Yuno with expanded international taxation, AI question generation, audio explanations, and social/leaderboard features"
+- 
+- backend:
+--  - task: "GET /api/categories - List all tax categories (US + International)"
+-+  - task: "GET /api/categories - List all tax categories (US + International + State/Local)"
+-     implemented: true
+-     working: true
+-     file: "/app/backend/server.py"
+-@@ -115,9 +115,9 @@ backend:
+-     status_history:
+-       - working: true
+-         agent: "testing"
+--        comment: "Returns 12 categories (6 US + 6 International) with region filtering support"
+-+        comment: "Returns 16 categories (6 US + 6 International + 4 State/Local) with region filtering support"
+- 
+--  - task: "GET /api/quiz/{category_id} - Quiz questions for any category"
+-+  - task: "GET /api/quiz/{category_id} - Quiz questions for any category including State/Local"
+-     implemented: true
+-     working: true
+-     file: "/app/backend/server.py"
+-@@ -127,9 +127,9 @@ backend:
+-     status_history:
+-       - working: true
+-         agent: "testing"
+--        comment: "Works for both US and International categories with 120 total questions"
+-+        comment: "Works for all categories including State/Local (state_income_tax, sales_tax, property_tax, state_credits) with 160 total questions"
+- 
+--  - task: "POST /api/quiz/ai-generate - AI question generation"
+-+  - task: "GET /api/stats - Statistics showing 16 categories total"
+-     implemented: true
+-     working: true
+-     file: "/app/backend/server.py"
+-@@ -138,10 +138,10 @@ backend:
+-     needs_retesting: false
+-     status_history:
+-       - working: true
+--        agent: "main"
+--        comment: "Uses OpenAI GPT-4o via Emergent LLM key to generate custom quiz questions"
+-+        agent: "testing"
+-+        comment: "Returns correct statistics: 16 total categories (6 US + 6 International + 4 State/Local), 160 total questions"
+- 
+--  - task: "GET /api/leaderboard - Global leaderboard"
+-+  - task: "GET /api/flashcards/{category_id} - Flashcards for study mode"
+-     implemented: true
+-     working: true
+-     file: "/app/backend/server.py"
+-@@ -151,9 +151,9 @@ backend:
+-     status_history:
+-       - working: true
+-         agent: "testing"
+--        comment: "Returns sample leaderboard data, supports MongoDB storage when users submit scores"
+-+        comment: "Returns flashcards with correct format (front/back with nested answer/explanation) for all categories including State/Local"
+- 
+--  - task: "POST /api/leaderboard/submit - Submit score to leaderboard"
+-+  - task: "GET /api/flashcards - Random flashcards from all categories"
+-     implemented: true
+-     working: true
+-     file: "/app/backend/server.py"
+-@@ -163,9 +163,45 @@ backend:
+-     status_history:
+-       - working: true
+-         agent: "testing"
+--        comment: "Successfully accepts and stores user scores"
+-+        comment: "Returns random flashcards from all 16 categories with proper mixing"
+- 
+--  - task: "GET /api/audio - List audio topics"
+-+  - task: "POST /api/questions/batch - Batch question lookup for bookmarks"
+-+    implemented: true
+-+    working: true
+-+    file: "/app/backend/server.py"
+-+    stuck_count: 0
+-+    priority: "high"
+-+    needs_retesting: false
+-+    status_history:
+-+      - working: true
+-+        agent: "testing"
+-+        comment: "Successfully returns multiple questions by ID list for bookmark functionality"
+-+
+-+  - task: "GET /api/audio/{category_id} - Audio content for State/Local categories"
+-+    implemented: true
+-+    working: true
+-+    file: "/app/backend/server.py"
+-+    stuck_count: 0
+-+    priority: "high"
+-+    needs_retesting: false
+-+    status_history:
+-+      - working: true
+-+        agent: "testing"
+-+        comment: "Returns substantial audio content for state_income_tax and other categories for text-to-speech functionality"
+-+
+-+  - task: "POST /api/quiz/ai-generate - AI question generation"
+-+    implemented: true
+-+    working: true
+-+    file: "/app/backend/server.py"
+-+    stuck_count: 0
+-+    priority: "high"
+-+    needs_retesting: false
+-+    status_history:
+-+      - working: true
+-+        agent: "main"
+-+        comment: "Uses OpenAI GPT-4o via Emergent LLM key to generate custom quiz questions"
+-+
+-+  - task: "GET /api/leaderboard - Global leaderboard"
+-     implemented: true
+-     working: true
+-     file: "/app/backend/server.py"
+-@@ -175,9 +211,9 @@ backend:
+-     status_history:
+-       - working: true
+-         agent: "testing"
+--        comment: "Returns 12 audio topics covering all tax categories"
+-+        comment: "Returns sample leaderboard data, supports MongoDB storage when users submit scores"
+- 
+--  - task: "GET /api/audio/{category_id} - Get audio content"
+-+  - task: "POST /api/leaderboard/submit - Submit score to leaderboard"
+-     implemented: true
+-     working: true
+-     file: "/app/backend/server.py"
+-@@ -187,7 +223,19 @@ backend:
+-     status_history:
+-       - working: true
+-         agent: "testing"
+--        comment: "Returns educational audio content with substantial material for text-to-speech"
+-+        comment: "Successfully accepts and stores user scores"
+-+
+-+  - task: "GET /api/audio - List audio topics"
+-+    implemented: true
+-+    working: true
+-+    file: "/app/backend/server.py"
+-+    stuck_count: 0
+-+    priority: "high"
+-+    needs_retesting: false
+-+    status_history:
+-+      - working: true
+-+        agent: "testing"
+-+        comment: "Returns 16 audio topics covering all tax categories including State/Local"
+- 
+- frontend:
+-   - task: "Home Screen - Region filtering and expanded categories"
+-@@ -240,8 +288,8 @@ frontend:
+- 
+- metadata:
+-   created_by: "main_agent"
+--  version: "2.0"
+--  test_sequence: 2
+-+  version: "3.0"
+-+  test_sequence: 3
+-   run_ui: false
+- 
+- test_plan:
+-@@ -255,3 +303,7 @@ agent_communication:
+-     message: "Expanded TaxGenius with international taxation (6 new categories), AI quiz generation (OpenAI GPT-4o), audio explanations (expo-speech), and social features (leaderboard with share). All features tested and working."
+-   - agent: "testing"
+-     message: "All 8 backend endpoints verified working correctly. International categories, region filtering, leaderboard, and audio systems all functional."
+-+  - agent: "main"
+-+    message: "Added State & Local tax features: 4 new categories (state_income_tax, sales_tax, property_tax, state_credits) expanding total to 16 categories with 160 questions. Implemented /api/stats, enhanced flashcards, and batch question lookup."
+-+  - agent: "testing"
+-+    message: "Comprehensive testing of State & Local tax expansion completed. All 10 test scenarios passed: stats endpoint, region filtering, quiz generation, flashcards, audio content, and batch operations all working correctly. Total system now supports 16 categories with 160 questions."
